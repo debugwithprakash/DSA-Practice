@@ -1,14 +1,31 @@
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
-        int[] ans = new int[nums1.length];
-        for(int i = 0; i < nums1.length; i++) {
-            int nextGreaterEle = -1;
-            for(int j = nums2.length-1; i>= 0; j--) {
-                if(nums2[j]>nums1[i]) nextGreaterEle = nums2[j];
-                if(nums2[j]==nums1[i]) break;
+        int m = nums1.length;
+        int n = nums2.length;
+        Stack<Integer> st = new Stack<>();
+        int[] nge = new int[m];
+        for(int i = n-1; i >= 0; i--) {
+            while(!st.isEmpty() && st.peek()<=nums2[i]) {
+                st.pop();
             }
-            ans[i] = nextGreaterEle;
+            if(st.isEmpty()) {
+                for(int j = 0; j < m; j++) {
+                    if(nums1[j]==nums2[i]) {
+                        nge[j] = -1;
+                        break;
+                    }
+                }
+                st.push(nums2[i]);
+            } else {
+                for(int j = 0; j < m; j++) {
+                    if(nums1[j]==nums2[i]) {
+                        nge[j] = st.peek();
+                        break;
+                    }
+                }
+                st.push(nums2[i]);
+            }
         }
-        return ans;
+        return nge;
     }
 }
