@@ -1,28 +1,40 @@
 class Solution {
+    public int[] findSuffixMax(int[] arr) {
+        int n = arr.length;
+
+        int[] suffixMax = new int[n];
+        suffixMax[n-1] = arr[n-1];
+
+        for(int i = n-2; i>=0; i--) {
+            suffixMax[i] = Math.max(arr[i], suffixMax[i+1]);
+        } 
+
+        return suffixMax;
+    }
+    public int[] findPrefixMax(int[] arr) {
+        int n = arr.length;
+
+        int[] prefixMax = new int[n];
+        prefixMax[0] = arr[0];
+
+        for(int i = 1; i < n; i++) {
+            prefixMax[i] = Math.max(arr[i], prefixMax[i-1]);
+        } 
+
+        return prefixMax;
+    }
     public int trap(int[] height) {
         int n = height.length;
-        int prefixMax = 0;
-        int suffixMax = 0;
-        int left = 0;
-        int right = n-1;
+
         int total = 0;
-        while(left < right) {
-            if(height[left] <= height[right]) {
-                if(prefixMax > height[left]) {
-                    total += prefixMax-height[left];
-                } else {
-                    prefixMax = height[left];
-                }
-                left++;
-            } else {
-                if(suffixMax > height[right]) {
-                    total += suffixMax-height[right];
-                } else {
-                    suffixMax = height[right];
-                }
-                right--;
-            }
+        int[] srefixMax = findSuffixMax(height);
+        int[] prefixMax = findPrefixMax(height);
+
+        for(int i = 0; i < n; i++) {
+            int min = Math.min(srefixMax[i], prefixMax[i]);
+            if(min > height[i]) total += min - height[i];
         }
+
         return total;
     }
 }
