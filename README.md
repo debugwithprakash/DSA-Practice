@@ -316,6 +316,7 @@ Implementation of core Data Structures and Algorithms with examples of arrays, s
 | [0257-binary-tree-paths](https://github.com/debugwithprakash/DSA-Practice/tree/master/0257-binary-tree-paths) |
 | [0344-reverse-string](https://github.com/debugwithprakash/DSA-Practice/tree/master/0344-reverse-string) |
 | [0387-first-unique-character-in-a-string](https://github.com/debugwithprakash/DSA-Practice/tree/master/0387-first-unique-character-in-a-string) |
+| [0402-remove-k-digits](https://github.com/debugwithprakash/DSA-Practice/tree/master/0402-remove-k-digits) |
 | [0443-string-compression](https://github.com/debugwithprakash/DSA-Practice/tree/master/0443-string-compression) |
 | [0451-sort-characters-by-frequency](https://github.com/debugwithprakash/DSA-Practice/tree/master/0451-sort-characters-by-frequency) |
 | [0520-detect-capital](https://github.com/debugwithprakash/DSA-Practice/tree/master/0520-detect-capital) |
@@ -432,6 +433,7 @@ Implementation of core Data Structures and Algorithms with examples of arrays, s
 | [0225-implement-stack-using-queues](https://github.com/debugwithprakash/DSA-Practice/tree/master/0225-implement-stack-using-queues) |
 | [0232-implement-queue-using-stacks](https://github.com/debugwithprakash/DSA-Practice/tree/master/0232-implement-queue-using-stacks) |
 | [0234-palindrome-linked-list](https://github.com/debugwithprakash/DSA-Practice/tree/master/0234-palindrome-linked-list) |
+| [0402-remove-k-digits](https://github.com/debugwithprakash/DSA-Practice/tree/master/0402-remove-k-digits) |
 | [0496-next-greater-element-i](https://github.com/debugwithprakash/DSA-Practice/tree/master/0496-next-greater-element-i) |
 | [0503-next-greater-element-ii](https://github.com/debugwithprakash/DSA-Practice/tree/master/0503-next-greater-element-ii) |
 | [0682-baseball-game](https://github.com/debugwithprakash/DSA-Practice/tree/master/0682-baseball-game) |
@@ -473,6 +475,7 @@ Implementation of core Data Structures and Algorithms with examples of arrays, s
 | [0042-trapping-rain-water](https://github.com/debugwithprakash/DSA-Practice/tree/master/0042-trapping-rain-water) |
 | [0084-largest-rectangle-in-histogram](https://github.com/debugwithprakash/DSA-Practice/tree/master/0084-largest-rectangle-in-histogram) |
 | [0085-maximal-rectangle](https://github.com/debugwithprakash/DSA-Practice/tree/master/0085-maximal-rectangle) |
+| [0402-remove-k-digits](https://github.com/debugwithprakash/DSA-Practice/tree/master/0402-remove-k-digits) |
 | [0496-next-greater-element-i](https://github.com/debugwithprakash/DSA-Practice/tree/master/0496-next-greater-element-i) |
 | [0503-next-greater-element-ii](https://github.com/debugwithprakash/DSA-Practice/tree/master/0503-next-greater-element-ii) |
 | [0907-sum-of-subarray-minimums](https://github.com/debugwithprakash/DSA-Practice/tree/master/0907-sum-of-subarray-minimums) |
@@ -521,6 +524,7 @@ Implementation of core Data Structures and Algorithms with examples of arrays, s
 ## Greedy
 |  |
 | ------- |
+| [0402-remove-k-digits](https://github.com/debugwithprakash/DSA-Practice/tree/master/0402-remove-k-digits) |
 | [0410-split-array-largest-sum](https://github.com/debugwithprakash/DSA-Practice/tree/master/0410-split-array-largest-sum) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/debugwithprakash/DSA-Practice/tree/master/0921-minimum-add-to-make-parentheses-valid) |
 | [1838-frequency-of-the-most-frequent-element](https://github.com/debugwithprakash/DSA-Practice/tree/master/1838-frequency-of-the-most-frequent-element) |
