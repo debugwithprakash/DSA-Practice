@@ -618,4 +618,8 @@ Implementation of core Data Structures and Algorithms with examples of arrays, s
 | ------- |
 | [0214-shortest-palindrome](https://github.com/debugwithprakash/DSA-Practice/tree/master/0214-shortest-palindrome) |
 | [1392-longest-happy-prefix](https://github.com/debugwithprakash/DSA-Practice/tree/master/1392-longest-happy-prefix) |
+## Range Minimum/Maximum Query
+|  |
+| ------- |
+| [0084-largest-rectangle-in-histogram](https://github.com/debugwithprakash/DSA-Practice/tree/master/0084-largest-rectangle-in-histogram) |
 <!---LeetCode Topics End-->
