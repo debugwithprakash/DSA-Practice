@@ -1,57 +1,66 @@
 class Solution {
-    public int maximalRectangle(char[][] matrix) {
-        int m = matrix.length, n = matrix[0].length;
-        // char to int
-        int[][] mat = new int[m][n];
-        for(int i = 0; i < m; i++) {
-            for(int j = 0; j < n; j++) {
-                mat[i][j] = matrix[i][j]-'0';
-            }
-        }
-        // Finding Prefix sum
-        for(int i = 1; i < m; i++) {
-            for(int j = 0; j < n; j++) {
-                if(mat[i][j]==1) mat[i][j] += mat[i-1][j];
-            }
-        }
-        // send rows one by one
-        int maxRectangle = 0;
-        for(int[] row : mat) {
-            int area = getMaxArea(row);
-            maxRectangle = Math.max(maxRectangle, area);
-        }
-        
-        return maxRectangle;
-    }
-    public static int getMaxArea(int arr[]) {
-        // code here
+    public int[] findNSE(int[] arr) {
         int n = arr.length;
-        int[] nextSmallerElement = new int[n];
-        Stack <Integer> st = new Stack<>();
-        nextSmallerElement[n-1] = n;
-        st.push(n-1);
-        for(int i = n-2; i >= 0; i--) {
+        int[] nse = new int[n];
+        Stack<Integer> st = new Stack<>();
+
+        for(int i = n-1; i >= 0; i--) {
             while(!st.isEmpty() && arr[st.peek()]>=arr[i]) st.pop();
-            if(st.isEmpty()) nextSmallerElement[i] = n;
-            else nextSmallerElement[i] = st.peek();
+            nse[i] = st.isEmpty() ? n : st.peek();
             st.push(i);
         }
 
-        st = new Stack<>();
-        int[] preSmallerElement = new int[n];
-        preSmallerElement[0] = -1;
-        st.push(0);
-        for(int i = 1; i < n; i++) {
-            while(!st.isEmpty() && arr[st.peek()]>=arr[i]) st.pop();
-            if(st.isEmpty()) preSmallerElement[i] = -1;
-            else preSmallerElement[i] = st.peek();
-            st.push(i);
-        }
+        return nse;
+    }
+    public int[] findPSE(int[] arr) {
+        int n = arr.length;
+        int[] pse = new int[n];
+        Stack<Integer> st = new Stack<>();
 
-        int maxArea = 0;
         for(int i = 0; i < n; i++) {
-            int area = arr[i]*(nextSmallerElement[i]-preSmallerElement[i]-1);
-            maxArea = Math.max(area, maxArea);
+            while(!st.isEmpty() && arr[st.peek()]>=arr[i]) st.pop();
+            pse[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(i);
+        }
+
+        return pse;
+    }
+    public int findArea(int[] arr) {
+        int n = arr.length;
+        int maxArea = 0;
+        int[] nse = findNSE(arr);
+        int[] pse = findPSE(arr);
+
+        for(int i = 0; i < n; i++) {
+            int area = arr[i] * (nse[i]-pse[i]-1);
+            maxArea = Math.max(maxArea, area);
+        }
+
+        return maxArea;
+    }
+    public int maximalRectangle(char[][] matrix) {
+        int n = matrix.length;
+        int m = matrix[0].length;
+        if(matrix.length == 0 || matrix[0].length == 0) return 0;
+        int maxArea = 0;
+        int[][] prefixSumArray = new int[n][m];
+        
+        for(int j = 0; j < m; j++) {
+            int sum = 0;
+            for(int i = 0; i < n; i++) {
+                sum += matrix[i][j]-'0';
+                if(matrix[i][j] == '0') {
+                    prefixSumArray[i][j] = 0;
+                    sum = 0;
+                }
+                else {
+                    prefixSumArray[i][j] = sum;
+                }
+            }
+        }
+
+        for(int i = 0; i < n; i++) {
+            maxArea = Math.max(maxArea, findArea(prefixSumArray[i]));
         }
 
         return maxArea;
